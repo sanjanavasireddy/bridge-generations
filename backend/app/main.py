@@ -148,8 +148,10 @@ app.include_router(matches_router, prefix="/api")
 app.include_router(campaigns_router, prefix="/api")
 app.include_router(moderation_router, prefix="/api")
 
-# Serve React frontend build
-FRONTEND_BUILD = os.path.join(os.path.dirname(__file__), "../../frontend/build")
+# Serve React frontend build (check Render build path first, then local dev path)
+FRONTEND_BUILD = os.path.join(os.path.dirname(__file__), "../frontend_build")
+if not os.path.isdir(FRONTEND_BUILD):
+    FRONTEND_BUILD = os.path.join(os.path.dirname(__file__), "../../frontend/build")
 if os.path.isdir(FRONTEND_BUILD):
     app.mount("/static", StaticFiles(directory=os.path.join(FRONTEND_BUILD, "static")), name="static")
 
