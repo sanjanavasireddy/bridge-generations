@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: bridge-generations
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && cd ../frontend && npm install && REACT_APP_API_URL=/api npm run build && cp -r build ../backend/frontend_build
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: DATABASE_URL
+        value: sqlite:///./bridge_generations.db
+      - key: SECRET_KEY
+        generateValue: true

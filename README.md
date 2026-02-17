@@ -181,6 +181,51 @@ ENVIRONMENT=development
 CORS_ORIGINS=http://localhost:3000
 ```
 
+## 🌐 Deployment
+
+### Live Application
+
+The app is deployed and publicly accessible at:
+
+- **Production URL**: [https://bridge-generations.vercel.app](https://bridge-generations.vercel.app)
+- **API Docs**: [https://bridge-generations.vercel.app/api/docs](https://bridge-generations.vercel.app/api/docs)
+
+### Deploy Your Own
+
+#### Vercel (Recommended)
+
+```bash
+# Install Vercel CLI
+npm i -g vercel
+
+# Login to Vercel
+vercel login
+
+# Deploy (from project root)
+vercel --prod
+```
+
+The project includes a `vercel.json` that configures:
+- React frontend served as static files
+- FastAPI backend as a serverless Python function
+- API routes proxied to `/api/*`
+
+#### Docker
+
+```bash
+docker-compose up -d
+```
+
+#### Custom Domain
+
+To add a custom `.com` domain after deploying to Vercel:
+
+```bash
+vercel domains add yourdomain.com
+```
+
+Then update your domain's DNS records as instructed by Vercel.
+
 ## 🤝 Contributing
 
 We welcome contributions! Please read our contributing guidelines and code of conduct.
